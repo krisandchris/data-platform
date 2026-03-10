@@ -3,7 +3,7 @@ from sqlalchemy.orm import relationship
 from datetime import datetime
 import enum
 
-from app.db.database import Base
+from app.db.base import Base
 
 
 class AssetStatus(str, enum.Enum):
@@ -32,6 +32,6 @@ class DataAsset(Base):
     # Relationships
     project = relationship("Project", back_populates="assets")
     uploader = relationship("User", back_populates="uploaded_assets")
-    metadata = relationship("DataAssetMetadata", back_populates="asset", cascade="all, delete-orphan")
+    asset_metadata = relationship("DataAssetMetadata", back_populates="asset", cascade="all, delete-orphan")
     vlm_analysis = relationship("VLMAnalysis", back_populates="asset", uselist=False)
     versions = relationship("DataVersion", back_populates="asset", cascade="all, delete-orphan")

@@ -2,7 +2,7 @@ from sqlalchemy import Column, Integer, String, DateTime, ForeignKey, Enum, JSON
 from datetime import datetime
 import enum
 
-from app.db.database import Base
+from app.db.base import Base
 
 
 class TaskType(str, enum.Enum):

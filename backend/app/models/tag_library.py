@@ -1,7 +1,7 @@
 from sqlalchemy import Column, Integer, String, Text, DateTime, JSON
 from datetime import datetime
 
-from app.db.database import Base
+from app.db.base import Base
 
 
 class TagLibrary(Base):

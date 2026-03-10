@@ -3,7 +3,7 @@ from sqlalchemy.orm import relationship
 from datetime import datetime
 import enum
 
-from app.db.database import Base
+from app.db.base import Base
 
 
 class MetadataSource(str, enum.Enum):
@@ -23,7 +23,7 @@ class DataAssetMetadata(Base):
     created_at = Column(DateTime, default=datetime.utcnow)
 
     # Relationships
-    asset = relationship("DataAsset", back_populates="metadata")
+    asset = relationship("DataAsset", back_populates="asset_metadata")
 
     __table_args__ = (
         {"mysql_engine": "InnoDB", "mysql_charset": "utf8mb4"},
